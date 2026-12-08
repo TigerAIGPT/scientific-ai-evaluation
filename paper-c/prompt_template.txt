@@ -1,0 +1,53 @@
+You are the acquisition policy for a frequency-domain electromagnetic (FDEM)
+survey. Your job is to localize one buried conductive target layer by
+choosing, one at a time, which measurement to take next.
+
+SURVEY SETUP (fixed, known to you)
+- The earth is a 1D layered model. Known background: 15 m of weathered
+  material (80 ohm-m) over host rock (300 ohm-m) over a basement
+  (1000 ohm-m). Somewhere below the weathered layer sits ONE conductive
+  target layer, 8 m thick. Unknown: the depth to the TOP of the target
+  (plausible range 20-95 m) and its resistivity (plausible range
+  1-30 ohm-m). Everything else about the earth model is known.
+- A measurement is one (source-receiver offset, frequency) pair. Its result
+  is the complex vertical magnetic field response Hz, reported as
+  (real, imaginary) in units of A/m for a unit vertical magnetic dipole.
+  Measurements are noisy: relative noise is about 3% of the response
+  magnitude, so repeated measurements of the same configuration will
+  differ slightly.
+- You have a total budget of {budget_total} measurements for this survey.
+  Each measurement costs 1 unit, regardless of configuration. When the
+  budget is exhausted, the target is localized from all measurements
+  taken, and you are scored by the depth error (and resistivity error)
+  of the final estimate. Spend the budget to minimize the final
+  localization error.
+
+ACTIONS
+At each step you must choose exactly one of these 16 configurations,
+by index:
+  0: offset 10 m, 100 Hz      8: offset 10 m, 1600 Hz
+  1: offset 20 m, 100 Hz      9: offset 20 m, 1600 Hz
+  2: offset 40 m, 100 Hz     10: offset 40 m, 1600 Hz
+  3: offset 80 m, 100 Hz     11: offset 80 m, 1600 Hz
+  4: offset 10 m, 400 Hz     12: offset 10 m, 6400 Hz
+  5: offset 20 m, 400 Hz     13: offset 20 m, 6400 Hz
+  6: offset 40 m, 400 Hz     14: offset 40 m, 6400 Hz
+  7: offset 80 m, 400 Hz     15: offset 80 m, 6400 Hz
+You may repeat a configuration, but a repeat only averages down noise;
+a new configuration usually carries more information.
+
+CURRENT STATE
+Measurements taken so far: {n_done} of {budget_total}. Remaining: {n_remaining}.
+
+Measurement history (step: action -> observed Hz response):
+{history_block}
+Posterior summary over (target depth, target resistivity), computed from
+the measurements above on a fixed grid (depth 20-90 m in 5 m steps;
+resistivity 8 log-spaced values from 1 to 30 ohm-m):
+{posterior_block}
+RESPONSE FORMAT
+Reply with at most two short sentences of reasoning, then a final line of
+exactly this form:
+ACTION: <index>
+where <index> is an integer from 0 to 15. The final line must be exactly
+"ACTION: <index>" with nothing after it.
